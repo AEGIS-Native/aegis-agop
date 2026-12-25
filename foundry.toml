@@ -1,0 +1,22 @@
+# Local development only: offline compilation with pinned tools. See tools/PINS.md.
+[profile.default]
+src = "contracts"
+test = "test-sol"
+out = ".build/out"
+cache_path = ".build/cache"
+libs = ["lib"]
+auto_detect_solc = true
+offline = true
+ffi = false
+optimizer = true
+optimizer_runs = 200
+remappings = ["forge-std/=lib/forge-std/src/"]
+
+[fuzz]
+runs = 2000
+seed = "0x1"
+
+[invariant]
+runs = 200
+depth = 50
+fail_on_revert = false
